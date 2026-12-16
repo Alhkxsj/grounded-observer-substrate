@@ -41,8 +41,8 @@ On this account, a $k$-step formal audit yields three results:
 
 ## Files in This Repository
 
-* `grounded_observer_v8_5.pdf` — Compiled preprint PDF (Version 8.5, matching the Zenodo deposit).
-* `grounded_observer_v8_5.tex` — Full LaTeX source code (including TikZ diagrams for Figure 1 and Figure 2).
+* `grounded_observer.pdf` — Compiled preprint PDF (Version 8.5, matching the Zenodo deposit).
+* `grounded_observer.tex` — Full LaTeX source code (including TikZ diagrams for Figure 1 and Figure 2).
 
 ---
 
