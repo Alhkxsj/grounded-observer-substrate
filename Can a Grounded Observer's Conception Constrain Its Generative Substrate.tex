@@ -1,0 +1,501 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=25mm,headheight=22pt]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{url}
+
+% Clean URL breaking for long DOIs without requiring xurl
+\def\UrlBreaks{\do\/\do-\do_\do.\do:\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9}
+
+% Pure-TeX needspace macro (zero external package dependency for Canvas compatibility)
+\makeatletter
+\newcommand{\needspace}[1]{%
+  \par\penalty-100\begingroup
+  \dimen@\pagegoal\advance\dimen@-\pagetotal
+  \ifdim\dimen@<#1\ifdim\dimen@>\z@\vfil\break\fi\fi
+  \endgroup}
+\makeatother
+
+% Color palette matching V8.4
+\definecolor{titleblue}{RGB}{24,78,108}
+\definecolor{subtitlegray}{RGB}{95,112,122}
+\definecolor{boxbg}{RGB}{243,247,250}
+\definecolor{boxborder}{RGB}{120,158,184}
+\definecolor{redbg}{RGB}{252,244,244}
+\definecolor{redborder}{RGB}{188,108,112}
+\definecolor{redtext}{RGB}{142,46,52}
+\definecolor{rulegray}{RGB}{185,195,202}
+
+\usepackage[colorlinks=true,linkcolor=titleblue,citecolor=titleblue,urlcolor=titleblue,breaklinks=true]{hyperref}
+
+% Paragraph spacing & layout
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\linespread{1.12}
+
+% Running headers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{subtitlegray}Ling Xu $\cdot$ Can a Grounded Observer's Conception Constrain Its Generative Substrate? (V8.5)}
+\fancyhead[R]{\small\color{subtitlegray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+
+% Section heading styling without titlesec
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-16pt \@plus -4pt \@minus -2pt}%
+  {6pt \@plus 2pt}%
+  {\normalfont\large\bfseries\color{titleblue}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-12pt \@plus -3pt \@minus -2pt}%
+  {4pt \@plus 2pt}%
+  {\normalfont\normalsize\bfseries\color{titleblue}}}
+\makeatother
+
+% Framed academic callout box (pure TikZ, no tcolorbox needed)
+\newcommand{\framedbox}[2]{%
+  \par\vspace{6pt}\noindent
+  \begin{tikzpicture}
+    \node[draw=boxborder, fill=boxbg, line width=0.6pt, rounded corners=2pt,
+          inner sep=10pt, text width=\dimexpr\linewidth-20.6pt\relax, align=left] {%
+      {\bfseries\color{titleblue}#1}\par\vspace{4pt}#2%
+    };
+  \end{tikzpicture}\par\vspace{6pt}%
+}
+
+\newcommand{\abstractbox}[1]{%
+  \par\vspace{4pt}\noindent
+  \begin{tikzpicture}
+    \node[draw=boxborder, fill=boxbg, line width=0.5pt, rounded corners=2pt,
+          inner sep=10pt, text width=\dimexpr\linewidth-20.5pt\relax, align=left] {%
+      \small #1%
+    };
+  \end{tikzpicture}\par\vspace{6pt}%
+}
+
+% Hanging indent environment for References
+\newenvironment{referenceslist}{%
+  \begingroup
+  \small
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{4pt}%
+  \everypar{\hangindent=1.8em\hangafter=1}%
+}{\endgroup}
+
+\begin{document}
+\thispagestyle{empty}
+
+% Title Block
+\begin{center}
+  {\small\color{subtitlegray} Preprint $\cdot$ Working Paper (Revised Version 8.5)}\\[10pt]
+  {\LARGE\bfseries\color{titleblue} Can a Grounded Observer's Conception Constrain\\[4pt] Its Generative Substrate?}\\[8pt]
+  {\large\color{subtitlegray} Metaphysical Grounding, Formal Representation, and Epistemic Boundaries}\\[14pt]
+  {\normalsize\bfseries Ling Xu}\\[4pt]
+  {\small Independent Researcher \quad $|$ \quad Email: \texttt{fan343908@gmail.com}}\\[3pt]
+  {\small Date: December 17, 2026 \quad $|$ \quad License: CC BY 4.0}
+\end{center}
+
+\abstractbox{%
+  \textbf{\color{titleblue}Abstract.} Suppose a finite observer inhabits a restricted sub-universe whose cognitive machinery is metaphysically grounded in a deeper substrate. Under explicit non-playback cognitive realization and collective grounding premises, can a formal conception formed inside that observer place any defensible conditional constraint on the modal boundaries of the substrate? Working from two conditional premises---counterfactually responsive representational realization and locally stable collective grounding transmission---I defend an asymmetric cross-level constraint thesis. I pair three operational auditing criteria (C1--C3) with a two-axis matrix that separates hard generative capacity from systemic rule-permissibility at a fixed higher tier. On this account, a $k$-step formal audit yields three results. First, clearing C1--C3 offers defeasible evidence of provisional coherence, never infallible formal possibility, while supplying the epistemic friction needed to screen out empty verbal slogans. Second, executing the audit fixes an operational complexity lower bound on the minimal cognitive ground ($S_{\min}$) and collectively on the ultimate substrate ($U_0$) up to the executed halting depth $j \le k$; this floor survives later modal retraction. Third, the framework secures symmetric epistemic openness: neither local physical laws nor systemic prohibitions deductively rule out higher-tier hard capacity, and internal conception never entails substrate actualization. I make no claim that our universe is simulated, that coherent models are empirically realizable inside the sub-universe, or that epistemic openness favors substrate capacity.%
+}
+
+{\raggedright\noindent\small\textbf{Keywords:} modal epistemology; metaphysical grounding; clear conception; defeasibility; rule-permissibility; simulation metaphysics\par}
+
+\section{Introduction}
+
+Suppose an observer inside a simulated universe formulates a consistent closed-system mechanics whose fundamental Lagrangian varies explicitly with time, or proves a theorem in recursive arithmetic. The observer has no perceptual access to the hardware outside the simulation, and the local laws of the sub-universe enforce closed-system energy conservation. Does that internal formal work tell the observer anything binding about the host? It cannot prove that the host can physically instantiate the described system. Yet it does not leave the host unconstrained either: whatever executes the observer must at least sustain the syntactic state space needed to store and audit the derivation.
+
+Mainstream modal epistemology rarely faces this vertical asymmetry. Debates across conceivability rationalism, counterfactual and similarity theories, essentialism, and modal skepticism almost always assume a flat ontology in which the thinker and the evaluated possibilities occupy the same tier of reality. Once reality is stratified by dependence---whether in non-reductive physicalist accounts of cognition over microphysics, contemporary grounding theory (Schaffer, 2009; Fine, 2012), or simulation metaphysics (Bostrom, 2003; Chalmers, 2022)---two complications appear. First, the observer cannot directly inspect the substrate. Second, a higher tier may separate what it can generate from what its rules allow, suppressing or rolling back states it could otherwise produce.
+
+I make no cosmological claim about the origin of our universe, nor do I argue that an external simulator exists. My question is strictly conditional. Take two background premises. First, auditing a formal model requires a rule-governed syntactic carrier executed in a cognitive ground, not a pre-recorded playback trace. Second, aggregate operational complexity transmits down a locally stable grounding chain to the substrate's collective dynamics. Under those premises, what conditional epistemic relations hold among internal formal conception, local natural laws, substrate capacity, and systemic rule-permissibility?
+
+The paper defends three linked claims:
+\begin{enumerate}
+  \setlength{\itemsep}{4pt}
+  \item \textbf{Finite, defeasible auditing (C1--C3):} Drawing on defeasible modal rationalism and resource-bounded reasoning, I separate empty verbal slogans and decoupled toy rules from structured models audited to a finite bound $k$. Provisional $k$-step coherence stays strictly distinct from infallible logical possibility.
+  \item \textbf{Separation of capacity and permissibility:} I keep a pre-matrix formal filter (C1--C3) distinct from two independent axes evaluated at a fixed higher tier: hard generative capacity and systemic rule-permissibility. Incapacity and prohibition cannot be conflated.
+  \item \textbf{An asymmetric cross-level constraint thesis:} Under the two conditional premises, executing a $k$-step audit fixes an operational complexity lower bound on $S_{\min}$ (and collectively on $U_0$) up to its executed halting depth $j \le k$. This floor survives modal retraction if a deeper audit at $k' > k$ uncovers a contradiction, while higher-tier producibility of locally barred models remains symmetrically open.
+\end{enumerate}
+
+\section{Four Lines of Background Debate}
+
+\subsection{Strong Conceivability and Its Crisis}
+
+The attempt to extract ontological conclusions from mental representation runs back to early modern philosophy. In the Third Meditation, Descartes (1641/1984) appealed to a Causal Adequacy Principle separating an idea's objective reality (its representational content) from the formal reality of its cause, arguing that representational content requires a cause with at least as much formal or eminent reality. Hume (1739/2000, Book I, Part II, \S 2) gave this ambition its canonical modal form: whatever the mind clearly conceives includes the idea of possible existence, so nothing we imagine is absolutely impossible.
+
+Kripke's (1980) analysis of necessary \emph{a posteriori} truths, such as water being $\text{H}_2\text{O}$, broke this naive bridge. Because rigid designators fix natural-kind essences independently of surface descriptions, statements like ``water is not $\text{H}_2\text{O}$'' remain conceptually coherent despite being metaphysically impossible. If unrestricted conceivability fails on a single ontological tier, any cross-level account must drop naive object-level entailment and restrict its target to pure structural and functional descriptions.
+
+\subsection{The Defeasible Turn}
+
+Contemporary modal rationalists rebuilt the conceivability bridge by tightening what counts as genuine conception. Yablo (1993) treated conceivability as a defeasible guide to possibility, requiring the imagination of a coherent verifying scenario rather than a mere failure to spot a contradiction. Chalmers (2002) sharpened this program by distinguishing prima facie from ideal, negative from positive, and primary from secondary conceivability, arguing that ideal positive primary conceivability entails primary possibility (1-possibility). Kung (2010) pressed further by dividing imaginative content into qualitative and assigned components, contending that only non-arbitrarily constrained qualitative content yields reliable modal evidence.
+
+This tradition supplies the right epistemic posture: positive model construction, primary-intension restriction, and revisability. Even so, it remains built around idealized, single-level reasoners. Finite observers inside a grounded sub-universe lack logical omniscience; capturing their actual position requires resource-bounded awareness and explicit finite audit bounds (Fagin \& Halpern, 1988).
+
+\subsection{Alternatives and Modal Skepticism}
+
+A third strand of modal epistemology bypasses \emph{a priori} conceptual analysis altogether. Williamson (2007) analyzes metaphysical modality through counterfactual conditionals anchored in ordinary background knowledge. Roca-Royes (2017) develops a similarity account of \emph{de re} possibility for concrete objects, extrapolating inductively from actual states of relevantly similar entities. Hale (2013) roots modal truths in the essences of things and logical entities. Across these competing programs, Vaidya and Wallner (2021) diagnose a shared problem of modal epistemic friction: explaining what keeps modal inference from collapsing into unconstrained fantasy. Alongside these constructive theories, van Inwagen (1998) defended moderate modal skepticism, granting ordinary local modal knowledge (such as a table standing two feet to the left) but doubting human reliability on remote metaphysical questions.
+
+Counterfactual and similarity methods rely on local empirical regularities that cannot reach past local natural laws. Meanwhile, van Inwagen's skepticism warns against overextending finite intuition. Any cross-level constraint must therefore combine skeptical restraint at the object level with explicit epistemic friction at the formal level.
+
+\subsection{Nested Realities and the Reverse Direction}
+
+Two literatures explicitly model stratified realities. In simulation metaphysics, Bostrom (2003) formulated the probabilistic simulation argument, and Chalmers (2005, 2022) defended virtual realism, arguing that digital worlds are genuine external realities constituted by underlying computation. In contemporary Chinese philosophy, Zhao (2013, 2022) developed a creation-oriented ``verb ontology'' from the creator's perspective, contrasting static ``noun philosophy'' with an ontology built on possibility spaces, choice, and the mutual constitution of creator and created.
+
+Both traditions look predominantly from the top down: how a host constitutes a virtual world, or how a creator selects from a space of possibilities. The reverse epistemological question has received far less systematic treatment. When an observer's cognitive machinery is grounded inside a restricted sub-universe, what precise, auditable constraint can its clear formal conceptions place on its substrate?
+
+\section{Grounding Hierarchy and Operational Auditing}
+
+\subsection{Grounding, the Minimal Cognitive Ground, and Collective Transitivity}
+
+Cross-level discussions easily blur ``substrate,'' ``generator,'' ``laws,'' and ``representations.'' To keep them separate, I use metaphysical grounding as a non-causal relation of ontological dependence (Schaffer, 2009; Rosen, 2010; Audi, 2012; Fine, 2012). For brevity, I write $A \prec_{\mathrm{G}} B$ in Schaffer's entity-level idiom for ``$A$ fully grounds $B$'s relevant realization profile,'' meaning that $B$'s existence, operation, or computational structure obtains in virtue of $A$.\footnote{In fact-grounding frameworks (Rosen, 2010; Audi, 2012; Fine, 2012), $A \prec_{\mathrm{G}} B$ translates directly into full grounding between the corresponding realization facts. Restricting $\prec_{\mathrm{G}}$ to full grounding of the relevant executing profile ensures that aggregate capacity requirements transmit to the ground itself rather than splitting across unmodeled co-grounds.} I write $A \preceq_{\mathrm{G}} B$ when $A = B$ or $A \prec_{\mathrm{G}} B$.
+
+Although grounding is standardly modeled as a strict partial order, its transitivity is contested. Schaffer (2012) proposed putative counterexamples modeled on causal cases and introduced a contrastive formulation to resolve them; Litland (2013) defended standard non-contrastive transitivity by arguing that those cases conflate explanation-how with contrastive explanation-why. Following Schaffer's contrastive strategy, I fix one realization contrast across the chain: $O$ instantiating a specific syntactic audit rather than none, grounded in a lower tier's collective dynamics having that aggregate state space rather than lacking it.
+
+Within this fixed context, transitivity holds in a strictly collective sense. Saying that $A$ grounds $B$ does not mean every microscopic component of $A$ shares $B$'s noise-free syntactic properties; error-corrected deterministic computation can emerge from noisy stochastic parts. It means only that the collective dynamics of the ground must possess the aggregate resources needed to sustain that instantiation. Because Premise~1 below appeals to counterfactual responsiveness across nearby formal inputs, Premise~2 also assumes local modal stability of the grounding chain across those perturbations.
+
+Consider a four-tier chain $U_0 \prec_{\mathrm{G}} G \prec_{\mathrm{G}} U_{\mathrm{sub}} \prec_{\mathrm{G}} O$. Here $U_0$ is an impersonal ultimate generative substrate, $G$ is a generator executing creation or simulation on $U_0$, $U_{\mathrm{sub}}$ is a sub-universe governed by local laws $L_{\mathrm{local}}$, and $O$ is a finite observer inside $U_{\mathrm{sub}}$. An observer inside a nested stack cannot tell from within how many intermediate layers separate it from $U_0$. I therefore define the minimal cognitive ground $S_{\min}$ as the most proximate executing tier beneath $U_{\mathrm{sub}}$ that executes $O$'s cognitive machinery (collapsing to $U_0$ in a single-tier physicalist setting with no external generator).\footnote{In a single-layer simulation ($U_0 \prec_{\mathrm{G}} G \prec_{\mathrm{G}} U_{\mathrm{sub}} \prec_{\mathrm{G}} O$), $S_{\min}$ coincides with the immediate host $G$. In a multi-nested stack ($U_0 \prec_{\mathrm{G}} G_1 \prec_{\mathrm{G}} G_2 \prec_{\mathrm{G}} U_{\mathrm{sub}} \prec_{\mathrm{G}} O$), $S_{\min}$ anchors at $G_2$. In a single-tier physicalist setting with no external simulator, $S_{\min} = U_0$, and $U_{\mathrm{sub}}$ denotes the macro-physical effective domain governed by $L_{\mathrm{local}}$ rather than a separate ontological tier. In every case, $U_0 \preceq_{\mathrm{G}} S_{\min}$, and collective transitivity carries the aggregate capacity floor down to $U_0$.}
+
+In what follows, $\alpha$ denotes a pure structural or functional description audited by $O$ to finite resource depth $k$, and $\mathrm{Rep}(\alpha)$ denotes the syntactic-structural carrier instantiated in $O$ to represent $\alpha$. Table~\ref{tab:tiers} and Figure~\ref{fig:hierarchy} summarize these tiers.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Core Tiers, Conceptual Roles, and Epistemic Boundaries}
+  \label{tab:tiers}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.6cm}}
+    \toprule
+    \textbf{Tier / Element} & \textbf{Definition and Scope} & \textbf{Epistemic Role} \\
+    \midrule
+    Generative substrate ($U_0$) & Impersonal ultimate domain supporting all realization ($U_0 \preceq_{\mathrm{G}} S_{\min}$). & Origin of the grounding chain; ultimate domain of hard capacity. \\
+    Generator / minimal ground ($G/S_{\min}$) & $G$ executes $U_{\mathrm{sub}}$; $S_{\min}$ is the most proximate executing tier beneath $U_{\mathrm{sub}}$ that executes $O$'s cognition. & Anchors the capacity floor; $G$ may enforce systemic meta-rules. \\
+    Sub-universe / local laws ($U_{\mathrm{sub}}, L_{\mathrm{local}}$) & Derived empirical world governed by local laws and boundary conditions. & Governs empirical reachability; holds no \emph{a priori} deductive veto over $U_0$. \\
+    Observer ($O$) \& carrier $\mathrm{Rep}(\alpha)$ & Finite observer in $U_{\mathrm{sub}}$ auditing a structural model $\alpha$ to depth $k$. & Fixes a retraction-resistant capacity floor on $S_{\min}$; representing $\alpha$ never entails actualizing $\alpha$. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.55cm,
+    tier/.style={draw=boxborder, fill=boxbg, line width=0.7pt, rounded corners=2pt,
+                 minimum height=1.85cm, align=center, font=\footnotesize, inner sep=5pt},
+    revbox/.style={draw=redborder, fill=redbg, line width=0.7pt, rounded corners=2pt,
+                   text width=7.4cm, align=center, font=\footnotesize, inner sep=7pt},
+    fwdarrow/.style={-{Stealth[length=5pt]}, line width=0.7pt, draw=titleblue},
+    revarrow/.style={-{Stealth[length=5pt]}, line width=0.7pt, dashed, draw=redborder}
+  ]
+    \node[tier, text width=2.5cm, minimum height=2.15cm] (u0) at (0,0)
+      {\textbf{Substrate ($U_0$)}\\[2pt]Hard capacity \&\\ultimate dynamics};
+    \node[tier, text width=2.9cm, minimum height=2.15cm, right=of u0] (g)
+      {\textbf{Generator / Minimal Ground ($G/S_{\min}$)}\\[2pt]Executing ground \&\\systemic meta-rules};
+    \node[tier, text width=2.6cm, minimum height=2.15cm, right=of g] (usub)
+      {\textbf{Sub-Universe ($U_{\mathrm{sub}}$)}\\[2pt]Local laws $L_{\mathrm{local}}$ \&\\boundary conditions};
+    \node[tier, text width=2.4cm, minimum height=2.15cm, right=of usub] (obs)
+      {\textbf{Observer ($O$)}\\[2pt]Audits $\alpha$ to depth $k$ via $\mathrm{Rep}(\alpha)$};
+
+    \node[font=\footnotesize\color{subtitlegray}, above=0.32cm of $(g.north)!0.5!(usub.north)$] (chainlabel)
+      {Grounding chain (fixed realization contrast: $U_0 \prec_{\mathrm{G}} G \prec_{\mathrm{G}} U_{\mathrm{sub}} \prec_{\mathrm{G}} O$)};
+
+    \draw[fwdarrow] (u0) -- (g);
+    \draw[fwdarrow] (g) -- (usub);
+    \draw[fwdarrow] (usub) -- (obs);
+
+    \node[revbox, below=1.85cm of $(g.south)!0.5!(usub.south)$] (rev)
+      {\textbf{\color{redtext}Reverse asymmetric constraint:} Executing a $k$-step audit of $\alpha$ fixes a retraction-resistant capacity floor on $S_{\min}$ up to halting depth $j \le k$, which transmits collectively to $U_0$. It never entails actualized $\alpha$, and neither $L_{\mathrm{local}}$ nor systemic prohibitions deductively close higher-tier hard capacity.};
+
+    \draw[revarrow] (obs.south) |- (rev.east);
+    \draw[revarrow] (rev.north -| g.south) -- (g.south);
+    \draw[revarrow] ($(rev.north -| g.south)!0.52!(g.south)$) -| (u0.south)
+      node[pos=0.25, below=2pt, font=\scriptsize\itshape\color{redtext}, align=center] {collective\\transitivity};
+  \end{tikzpicture}
+  \caption{Cross-level grounding hierarchy and the reverse representational-capacity lower bound. The capacity floor anchors first at $S_{\min}$ and transmits collectively from $S_{\min}$ to $U_0$.}
+  \label{fig:hierarchy}
+\end{figure}
+
+\subsection{Three Operational Criteria for Resource-Bounded Auditing (C1--C3)}
+
+Without operational thresholds, bare verbal stipulations would pass as conceptions and destroy modal epistemic friction (Vaidya \& Wallner, 2021). Drawing on Yablo (1993), Chalmers (2002), and Fagin and Halpern (1988), a pure structural or functional description $\alpha$ (excluding rigid designators for actual natural kinds) passes resource-bounded formal auditing for $O$ at finite depth $k$ if and only if it meets three conditions:
+
+\begin{enumerate}
+  \setlength{\itemsep}{5pt}
+  \item \textbf{C1. Prima Facie Consistency and Auditability.} The surface formulation of $\alpha$ contains no explicit syntactic contradiction and is stated with enough precision for formal inspection ($k = 0$). Finite reasoners lack logical omniscience. For expressively rich theories extending elementary arithmetic, no effectively axiomatized consistent system can prove its own consistency internally (G\"odel, 1931). Passing C1 is therefore always defeasible under deeper inspection. Frege's \emph{Grundgesetze} system (1893/1903), with Basic Law~V, initially appeared precise and consistent until Russell's paradox uncovered a hidden contradiction through a self-referential derivation.
+  \item \textbf{C2. Structural Articulation.} The observer must specify $\alpha$'s internal relations, axioms, or state-transition rules, not a black-box functional slogan. For dynamical models, the state-transition equations must couple their constituent quantities non-trivially, ruling out decoupled toy rules such as $\mathrm{Work}_{t+1} = \mathrm{Work}_t + 1$ paired with $\mathrm{Energy}_{t+1} = \mathrm{Energy}_t$. Stipulating ``a closed machine performing continuous work with zero energy loss'' fails C2. Passing C2 for a closed non-autonomous mechanics requires explicit coupled equations---for instance, a closed Lagrangian with explicit time dependence (where $\partial L / \partial t$ is not a total time derivative). C2 blocks empty functional labels, vacuous symbolic repackaging, and Kung's (2010) unconstrained ``assigned content.''
+  \item \textbf{C3. Resource-Bounded Deductive Stability.} Given a declared deductive system and finite resource bound $k$ (such as derivation steps or proof-tree depth), a systematic $k$-bounded refutation search (e.g., all derivations or tableau branches up to depth $k$) under minimal boundary conditions yields no contradiction and requires no \emph{post hoc} axiom patching. Formalize an Escher staircase as a directed height-function graph: each corner satisfies its local elevation constraint, yet propagating transitivity around the closed loop collapses the graph globally. A systematic $k$-step audit exposes that collapse.
+\end{enumerate}
+
+Separating this finite $k$-step audit from ideal, infallible formal possibility accomplishes two things. A finite observer can legitimately record a completed audit without claiming logical omniscience. And if a deeper audit at $k' > k$ later refutes $\alpha$, the observer retracts the provisional modal claim about $\alpha$, while the demonstrated fact that $S_{\min}$ stored $\mathrm{Rep}(\alpha)$ and executed the earlier audit remains intact.
+
+\section{The Two-Axis Matrix and the Asymmetric Constraint Thesis}
+
+\subsection{Separating Hard Generative Capacity from Systemic Rule-Permissibility}
+
+Standard modal discussions often collapse distinct sources of impossibility onto a single scale, treating whatever is absent from local empirical reality as impossible to produce. In a stratified ontology ($U_0 \prec_{\mathrm{G}} G \prec_{\mathrm{G}} U_{\mathrm{sub}} \prec_{\mathrm{G}} O$), we must keep the pre-matrix formal filter (C1--C3) separate from two independent axes evaluated at a single chosen higher tier. Locking both axes to the same higher tier prevents conflating what a generator forbids with what the ultimate substrate cannot support.
+
+Along the generative capacity axis, three notions of possibility and coherence must be kept distinct:
+\begin{itemize}
+  \setlength{\itemsep}{3pt}
+  \item \textbf{Empirical-causal reachability:} producibility through directed evolution under local laws $L_{\mathrm{local}}$ and boundary conditions inside $U_{\mathrm{sub}}$;
+  \item \textbf{Ontological-causal reachability:} producibility within the hard generative hardware or dynamics of the chosen higher tier;
+  \item \textbf{Ideal formal coherence (probed via $k$-step coherence):} genuine logical consistency of a structural specification, which finite observers test defeasibly through Criteria C1--C3.
+\end{itemize}
+
+Because $U_{\mathrm{sub}}$ is realized within $G$ and $U_0$, everything empirically reachable inside $U_{\mathrm{sub}}$ is ontologically reachable at the grounding tier. Assuming the substrate obeys classical non-contradiction, every ontologically producible state is logically consistent---so any faithful structural specification of it is ideally coherent---even if no finite observer $O$ can express it. The reverse inclusions do not hold \emph{a priori}: local laws $L_{\mathrm{local}}$ may reflect contingent features of $U_{\mathrm{sub}}$ rather than hard limits of $U_0$, and $k$-step coherence guarantees neither ideal consistency nor substrate producibility.
+
+Along the orthogonal systemic constraint axis (evaluated at the same higher tier), permissibility tracks whether a state or transition is allowed by that tier's meta-rules, echoing the split between possibility spaces and choice in creation-oriented ontology (Zhao, 2022). Throughout this matrix, \emph{rule-permitted} denotes weak permission (the absence of an explicit prohibition), whereas \emph{rule-forbidden} covers explicit policy prohibitions and runtime suppression or rollback mechanisms. The two-axis split does its primary work in stratified architectures where a generator $G$ enforces meta-rules distinct from hardware limits. In an impersonal single-tier physicalist setting ($U_0 = S_{\min}$), this vertical axis is vacuous: Quadrants III and IV vanish, and the question reduces directly to hard capacity. Independently, systemic meta-rules are distinct from $L_{\mathrm{local}}$ inside $U_{\mathrm{sub}}$: a model $\alpha$ barred by $L_{\mathrm{local}}$ may still be rule-permitted at the higher tier (for example, outside $U_{\mathrm{sub}}$'s boundary conditions), or it may be actively suppressed.
+
+Keeping permissibility separate from hard capacity blocks two opposite confusions. A state can lie well within a generator's hard capacity and still be barred by meta-rules: for example, a simulator capable of editing a state may enforce a conservation policy that rolls the edit back. Conversely, a state can exceed hard capacity even when no prohibition targets it. The absence of a rule against an operation does not mean the hardware can run it.
+
+For any non-trivial, structured model $\alpha$ admitted by C1--C3, these two axes define four quadrants at a rule-enforcing higher tier $G$ (Figure~\ref{fig:matrix}):
+\begin{itemize}
+  \setlength{\itemsep}{3pt}
+  \item \textbf{Quadrant I (Capable $\cdot$ Rule-permitted):} Producible by the higher tier and unprohibited by its meta-rules, including ordinary empirical states in $U_{\mathrm{sub}}$ as well as locally barred models permitted above $U_{\mathrm{sub}}$.
+  \item \textbf{Quadrant II (Incapable $\cdot$ Rule-permitted):} Exceeds hard capacity, though no meta-rule forbids it. This pure capacity boundary blocks the ``coherence $\Rightarrow$ capacity'' fallacy.
+  \item \textbf{Quadrant III (Incapable $\cdot$ Rule-forbidden):} Both beyond hard capacity and barred by explicit systemic constraints (overdetermined non-realization).
+  \item \textbf{Quadrant IV (Capable $\cdot$ Rule-forbidden):} Producible within the hard dynamics, yet suppressed or rolled back by meta-rules. Recognizing this quadrant blocks the ``absence $\Rightarrow$ incapacity'' fallacy.
+\end{itemize}
+
+Descriptions that fail C1--C3---such as explicit syntactic contradictions (``round square''), unarticulated slogans, or globally collapsing Escher graphs---are excluded before entering the matrix. They fail formal coherence, not empirical or systemic admissibility.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[font=\footnotesize]
+    % Four Quadrants (equal heights, relative anchors)
+    \node[draw=boxborder, fill=boxbg, line width=0.6pt, text width=5.2cm, minimum height=3.45cm,
+          align=left, inner sep=7pt, anchor=south east] (q2) at (0, 0) {%
+      \textbf{\color{titleblue}Q II: Incapable $\cdot$ Rule-permitted}\\[3pt]
+      $\bullet$ Exceeds higher-tier hard capacity\\
+      $\bullet$ Not prohibited by meta-rules\\
+      $\bullet$ Blocks ``coherence $\Rightarrow$ capacity''\\[4pt]
+      \scriptsize\itshape\color{subtitlegray}Pure hard capacity boundary};
+
+    \node[draw=boxborder, fill=boxbg, line width=0.6pt, text width=5.2cm, minimum height=3.45cm,
+          align=left, inner sep=7pt, anchor=south west] (q1) at (0, 0) {%
+      \textbf{\color{titleblue}Q I: Capable $\cdot$ Rule-permitted}\\[3pt]
+      $\bullet$ Ordinary permitted empirical states\\
+      $\bullet$ Permitted higher-tier evolution\\
+      $\bullet$ Weakly permitted (unprohibited) states\\[4pt]
+      \scriptsize\itshape\color{subtitlegray}Stable actualization domain};
+
+    \node[draw=boxborder, fill=boxbg, line width=0.6pt, text width=5.2cm, minimum height=3.05cm,
+          align=left, inner sep=7pt, anchor=north east] (q3) at (0, 0) {%
+      \textbf{\color{titleblue}Q III: Incapable $\cdot$ Rule-forbidden}\\[3pt]
+      $\bullet$ Neither producible nor permitted\\
+      $\bullet$ Explicit policy overdetermines hard incapacity\\[4pt]
+      \scriptsize\itshape\color{subtitlegray}Both capacity- and rule-barred};
+
+    \node[draw=boxborder, fill=boxbg, line width=0.6pt, text width=5.2cm, minimum height=3.05cm,
+          align=left, inner sep=7pt, anchor=north west] (q4) at (0, 0) {%
+      \textbf{\color{titleblue}Q IV: Capable $\cdot$ Rule-forbidden}\\[3pt]
+      $\bullet$ Producible by hard dynamics, yet suppressed or rolled back\\
+      $\bullet$ Blocks ``absence $\Rightarrow$ incapacity''\\[4pt]
+      \scriptsize\itshape\color{subtitlegray}Capable yet meta-rule prohibited};
+
+    % Pre-Matrix Filter Box anchored cleanly above matrix
+    \node[draw=redborder, fill=redbg, line width=0.6pt, rounded corners=2pt,
+          text width=10.8cm, align=left, inner sep=7pt,
+          above=0.85cm of $(q2.north east)$] (filter)
+      {\textbf{\color{redtext}Pre-Matrix Formal Filter (Blocked by Criteria C1--C3):} Explicit syntactic contradictions (``round square,'' C1), unarticulated slogans or decoupled toy rules (C2), and globally collapsing structures (formalized Escher stairs, C3) are excluded before entering the capacity/permissibility matrix.};
+
+    % Arrow from filter to matrix
+    \draw[-{Stealth[length=5pt]}, line width=0.7pt, draw=titleblue]
+      (filter.south) -- (q2.north east)
+      node[midway, right=5pt, font=\scriptsize\color{subtitlegray}] {Structured models clearing C1--C3};
+
+    % Axis labels anchored cleanly outside boxes
+    \node[rotate=90, font=\scriptsize\color{subtitlegray}, anchor=south] at ([xshift=-0.25cm]q2.west) {Rule-permitted};
+    \node[rotate=90, font=\scriptsize\color{subtitlegray}, anchor=south] at ([xshift=-0.25cm]q3.west) {Rule-forbidden};
+    \node[rotate=90, font=\footnotesize\color{subtitlegray}, anchor=south] at ([xshift=-0.82cm]q2.south west) {Systemic rule-permissibility axis};
+
+    \node[font=\scriptsize\color{subtitlegray}, below=0.18cm of q3.south] (hinc) {Hard-incapable};
+    \node[font=\scriptsize\color{subtitlegray}, below=0.18cm of q4.south] (hcap) {Hard-capable};
+    \node[font=\footnotesize\color{subtitlegray}, below=0.58cm of q3.south east] {Hard generative capacity axis (evaluated at a fixed higher tier)};
+  \end{tikzpicture}
+  \caption{Pre-matrix formal filter (C1--C3) and two-axis conceptual matrix separating hard capacity from rule-permissibility at a rule-enforcing higher tier ($G$). Models clearing C1--C3 that violate $L_{\mathrm{local}}$ enter the matrix's epistemically open region: deciding whether they lie within higher-tier hard capacity (Q~I/IV) or outside it (Q~II/III) requires substrate-level evidence independent of $L_{\mathrm{local}}$. At an impersonal substrate $U_0$ with no meta-rules, the vertical axis is vacuous and Quadrants III--IV vanish.}
+  \label{fig:matrix}
+\end{figure}
+
+\needspace{24\baselineskip}
+\subsection{Conditional Premises and the Asymmetric Cross-Level Constraint Thesis}
+
+To avoid smuggling unexamined metaphysics into modal inference, I formulate the argument as an explicit conditional bridge built on two premises:
+
+\framedbox{Conditional Premises (P1 and P2)}{%
+  \textbf{Premise 1 (Representational Realization and Non-Playback Execution).} Stably articulating a pure structural description $\alpha$ and executing its $k$-step deductive audit under Criteria C1--C3 requires instantiating a syntactic carrier $\mathrm{Rep}(\alpha)$ in $O$ whose rule-governed transitions are executed in $S_{\min}$. These transitions must be counterfactually responsive across a finite family of syntactic perturbations and boundary-condition inputs rather than replaying a pre-recorded trace.\par\vspace{5pt}
+  \textbf{Premise 2 (Locally Stable Collective Grounding Transmission).} Within Section~3.1's fixed realization contrast, suppose $U_0 \preceq_{\mathrm{G}} S_{\min}$ holds stably across the relevant counterfactual perturbations without lossy state collapse. If $S_{\min}$ executes a finite state-transition mechanism of complexity profile $C$, then the collective dynamics of $U_0$ must possess at least the aggregate resources needed to sustain a mechanism realizing profile $C$ (up to architectural space--time trade-offs).%
+}
+
+Let $C(\alpha, j)$ denote the minimal joint state-space and transition-step resources required to execute that counterfactually responsive auditing procedure up to depth $j$ over a finite family of bounded formal inputs, rather than merely replaying a fixed symbol string. Combining Premises~1 and~2 yields a strictly asymmetric epistemic reach:
+
+\framedbox{Thesis 1 (Retraction-Resistant Operational Lower Bound and Non-Actualization)}{%
+  For any pure structural or functional description $\alpha$ that undergoes a $k$-step formal audit under Criteria C1--C3:
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{(\alph{enumi})}
+    \setlength{\itemsep}{3pt}
+    \item \textbf{Defeasible coherence:} If $\alpha$ clears C1--C3 at depth $k$, the audit provides defeasible evidence of provisional coherence, never an infallible guarantee of genuine formal possibility.
+    \item \textbf{Retraction-resistant lower bound:} By Premises~1 and~2, executing the audit establishes that $S_{\min}$ (and collectively $U_0$) possesses at least the operational capacity needed to meet profile $C(\alpha, j)$ up to the executed halting depth $j \le k$. This floor holds whether the audit clears C3 or refutes $\alpha$. It also survives modal retraction: if a deeper audit at $k' > k$ later exposes a contradiction---as Russell's paradox did for Frege's \emph{Grundgesetze}---withdrawing $\alpha$'s coherence does not erase the demonstrated fact that the substrate sustained the earlier audit.
+    \item \textbf{Non-actualization:} Conceiving and auditing $\alpha$ never entails that $U_0$ or $G$ can ontologically actualize what $\alpha$ describes, nor that $\alpha$ is empirically realizable inside $U_{\mathrm{sub}}$.
+  \end{enumerate}%
+}
+
+Thesis~1 avoids two opposite errors. First, decoupling finite auditing from infallible possibility lets limited reasoners register genuine epistemic progress without claiming logical omniscience: refutation at $k' > k$ withdraws the modal claim about $\alpha$, while leaving the substrate's demonstrated syntactic capacity intact. Second, the lower bound never scales with the intuitive grandeur of the described object. A short axiomatization of a hypercomputer or an infinite cosmos compresses into a compact symbol string; auditing that string constrains only the complexity profile $C(\alpha, j)$ needed to represent $\mathrm{Rep}(\alpha)$ and run the derivation. The screening power of Thesis~1 therefore lies not in a single static conception, but in an indexed complexity ladder that climbs with the verified space--time demands of the audits $O$ actually performs.
+
+Pairing the two-axis separation of Section~4.1 with the pre-matrix filter C1--C3 yields a symmetric conclusion about locally barred models:
+
+\framedbox{Thesis 2 (Local-Law Non-Finality and Symmetric Epistemic Openness)}{%
+  For any non-trivial, structured candidate model $\alpha$ admitted by Criteria C1--C3 for evaluation, neither local nomological impossibility under $L_{\mathrm{local}}$ nor systemic rule-prohibition deductively closes hard capacity at a fixed higher tier. Equally, clearing C1--C3 does not deductively establish that capacity. Settling whether $\alpha$ falls within the higher tier's hard capacity (Quadrants~I/IV when meta-rules apply) or outside it (Quadrants~II/III) requires substrate-level evidence independent of $L_{\mathrm{local}}$.%
+}
+
+Thesis~2 cuts both ways. It blocks local-law absolutism, the illicit inference from local prohibition to substrate incapacity. At the same time, it rejects the rationalist presumption that coherent conceivability guarantees substrate reach.
+
+\section{Objections, Replies, and Physical Analogies}
+
+I test the account against four lines of criticism that ask whether the thesis is too weak to matter or too strong to survive standard philosophical and computational limits.
+
+\subsection{Triviality, Factoring, and the Unity of the Account}
+
+\textbf{Objection.} Thesis~1 looks trivial on two counts. First, the mere existence of a language-using observer already rules out ``memoryless random noise.'' Second, because the capacity floor survives even if $\alpha$ is contradictory, modal conceivability and Criteria C1--C3 do no work in establishing Thesis~1(b); running any large computation, such as integer factoring, would set the same hardware floor. Meanwhile, Thesis~2 merely states the truism that local laws might not exhaust deeper reality.
+
+\textbf{Reply.} The objection rightly points out that any non-trivial computation, including integer factoring, establishes a comparable hardware floor. That is why Thesis~1(b) attaches to executing the audit itself rather than to passing C3, and why the paper's only positive cross-level constraint on $U_0$ comes from operational realization. Criteria C1--C3 do not monopolize operational lower bounds or deductively establish higher-tier openness. Inside modal inquiry, C1--C2 screen out $O(1)$ verbal slogans and decoupled toy rules, forcing every audited model into a non-trivial, multi-constraint derivation. Models that also clear C3 enter the open region of Figure~\ref{fig:matrix}, while Thesis~1(b) captures the execution profile $C(\alpha, j)$ that survives even if $\alpha$ is refuted during C3 or retracted under deeper inspection.
+
+A single elementary conception adds little beyond the bare existence of a syntax-parsing agent, and any finite audit of depth $k$ can in principle be simulated by a sufficiently large finite-state machine. The screening power of the capacity floor lies in the climbing ladder indexed by verified profiles $C(\alpha, j)$. Raw step count alone is not enough, since repeating a tautology takes $O(1)$ space. As $O$ executes increasingly demanding, multi-constraint derivations, each higher profile $C(\alpha, j)$ rules out any resource-bounded substrate hypothesis that fails to sustain it, assuming Premise~1's realization and non-playback conditions. Thesis~2 is not an idle truism either: it exposes the hidden premise behind local-law absolutism, namely equating local empirical laws with hard capacity or conflating systemic suppression with hardware inability.
+
+\subsection{Kripkean \emph{A Posteriori} Necessity}
+
+\textbf{Objection.} Following Kripke (1980), an observer can articulate a coherent scenario in which a transparent, drinkable liquid has microstructure XYZ rather than $\text{H}_2\text{O}$, even though water is necessarily $\text{H}_2\text{O}$.
+
+\textbf{Reply.} Section~3.2 pre-empts this case by restricting audited descriptions to pure structural and functional specifications, mirroring Chalmers's (2002) primary intensions. Conceiving ``a liquid playing the water-role with microstructure XYZ'' makes no claim about the rigid essence of actual $\text{H}_2\text{O}$. It witnesses only $k$-step coherence of that functional profile and the capacity of $S_{\min}$ to audit it. Excluding rigid natural-kind designators confines the account to structural isomorphism and functional equivalence, never \emph{a posteriori} natural-kind essences.
+
+\subsection{Epistemic Circularity and Metacognitive Skepticism}
+
+\textbf{Objection.} Extending van Inwagen's (1998) skeptical caution to a stratified ontology, if the observer's inferential apparatus is grounded in the substrate, using that apparatus to constrain the substrate invites circularity. Worse, the substrate could inject a false memory of having completed a $k$-step audit.
+
+\textbf{Reply.} This worry conflates three distinct failure modes: blind spots, distortion, and metacognitive fabrication. Blind spots block mapping the substrate's upper bound, leaving Thesis~1's lower bound intact. If deductive distortion hides a contradiction, discovering it at $k' > k$ retracts $\alpha$'s provisional coherence, while the capacity floor on $S_{\min}$ stands. Even low representational fidelity between $\mathrm{Rep}(\alpha)$ and substrate entities leaves the floor standing: a bent ruler produced by a substrate still requires a substrate capable of sustaining that bent ruler. Only metacognitive fabrication---whether global false memory of an audit that never occurred, or systematic misreporting that mistakes a trivial $O(1)$ loop for a multi-constraint derivation---threatens the claimed profile $C(\alpha, j)$. That is why Thesis~1(b) is retraction-resistant, not immune to metacognitive skepticism about what procedure actually ran.
+
+Because an internal observer cannot deductively verify counterfactual responsiveness from a single realized trajectory alone, ruling out pre-recorded playback substrates likewise remains a conditional consequence of Premise~1, not an internally certifiable discovery. Even so, this limitation cuts symmetrically: none of these skeptical limits restores local laws' authority to veto substrate capacity, just as none of them turns formal coherence into evidence for substrate realizability.
+
+\subsection{Hypercomputation, Symbol Grounding, and Incompleteness}
+
+\textbf{Objection.} Three classic limitative results threaten any bridge from formal conception to substrate capacity: (1) a simulated observer on a classical Turing machine (Turing, 1936/1937) can axiomatize an oracle machine for the halting problem (cf.\ Turing, 1939) even though the host cannot perform hypercomputation; (2) under Searle's (1980) Chinese Room and Harnad's (1990) symbol-grounding problem, syntactic manipulation need not yield intrinsic intentionality; and (3) by G\"odel's (1931) second incompleteness theorem, no sufficiently strong, effectively axiomatized consistent system can prove its own consistency internally.
+
+\textbf{Reply.} All three results shape the boundaries of this account. First, the oracle case illustrates why Thesis~1 stops at the operational realization of $\mathrm{Rep}(\mathrm{Oracle})$ and does not reach the actualization of an oracle: auditing a finite axiom string requires only classical syntactic capacity, and Thesis~2 confirms that local computability limits do not deductively prove the host is classical either. Second, Premise~1 demands only rule-governed syntactic realization in $S_{\min}$, not intrinsic intentionality. Third, finite resource bounds together with G\"odel's theorem (for expressively rich formal theories) directly motivate Criteria C1--C3 and Thesis~1(a). Finite observers obtain defeasible $k$-step coherence, not infallible consistency certificates, and every lower bound stays indexed to the audited derivation's complexity profile $C(\alpha, j)$.
+
+\subsection{Cross-Scale Physical Analogies}
+
+Two physical analogies clarify how local laws can fail to bind a broader domain and still block rationalist overreach. On the side of blocking local-law absolutism, a bare verbal slogan for a closed-system perpetual motion machine fails Criterion C2 and does not enter the matrix. By contrast, Noether's first theorem (1918) links energy conservation for on-shell trajectories to continuous time-translation invariance of the action. Using that structure, an observer can write down a formally consistent non-autonomous closed-system dynamics whose fundamental Lagrangian carries explicit time dependence (where $\partial L / \partial t$ is not a total time derivative), such as a closed model with time-varying fundamental couplings. Unlike an ordinary externally driven open system---which is already realized inside $U_{\mathrm{sub}}$ and sits in Quadrant~I---a non-autonomous closed dynamics violates $L_{\mathrm{local}}$'s closed-system time-translation symmetry, clears C1--C3, and enters the epistemically open region of Figure~\ref{fig:matrix}. A distinct physical precedent appears in general relativity's Friedmann--Lema\^itre--Robertson--Walker (FLRW) cosmology (Wald, 1984, Ch.~5 \& \S 11.2). Because expanding spacetimes lack a global timelike Killing vector field, total energy is not globally well-defined on cosmological scales: cosmic microwave background photons lose energy through redshift, even though the stress-energy tensor remains covariantly divergence-free ($\nabla_\mu T^{\mu\nu} = 0$).
+
+On the symmetric side of blocking rationalist overreach (Quadrant~II), the same relativistic field equations admit mathematically consistent solutions, such as spacetimes with closed timelike curves or matter distributions violating standard energy conditions (Wald, 1984, Chs.~8--9). These models pass formal consistency checks, yet may remain hard-incapable of physical actualization at a deeper quantum-gravitational tier. Laboratory mechanics, FLRW cosmology, and exotic relativistic solutions inhabit different effective scales within one physical theory, not distinct metaphysical grounding tiers. Both cases are therefore strictly cross-scale analogies, not direct evidence for cross-level grounding. Together they illustrate both halves of Thesis~2: locally reliable laws cannot be extrapolated into absolute prohibitions beyond their domain of validity, and formal consistency cannot be extrapolated into a guarantee of deeper physical realizability.
+
+\section{Conclusion: Scope, Limits, and Future Directions}
+
+Under Premises~1 and~2, the epistemic reach of a grounded observer's formal conception is strictly asymmetric. Auditing a structural model under C1--C3 yields defeasible $k$-step coherence when the model clears C3 and fixes a climbing capacity floor $C(\alpha, j)$ on $S_{\min}$ (and collectively on $U_0$), with no entailment of actualization. Separating hard capacity from permissibility at a fixed higher tier further secures symmetric epistemic openness: neither local laws nor systemic prohibitions deductively rule out higher-tier hard capacity, and internal conception does not establish it.
+
+The limits of this account are equally clear. Finite auditing cannot defeat metacognitive skepticism, map a substrate's upper computational ceiling, bypass G\"odelian incompleteness, capture intrinsic intentionality, or track rigid natural-kind essences. It also constrains only the collective dynamics of $U_0$, leaving its microscopic medium open.
+
+Two extensions merit further work. First, the binary split between rule-permitted and rule-forbidden states could be generalized through cost-weighted preference orderings or energetic thresholds, sharpening analogies among systemic meta-rules, thermodynamic stability, and computational sandboxing. Second, linking Criterion C3 and $C(\alpha, j)$ directly to formal proof-complexity measures or Kolmogorov complexity would quantify the exact architectural screening power available to resource-bounded observers.
+
+Table~\ref{tab:traditions} summarizes how this framework sits relative to the five neighboring philosophical traditions reviewed in Sections~2 and~3.1.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Positioning Relative to Neighboring Philosophical Traditions}
+  \label{tab:traditions}
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.7cm}}
+    \toprule
+    \textbf{Tradition \& Key Works} & \textbf{Core Strategy} & \textbf{Relation to This Paper} \\
+    \midrule
+    Classical conceivability \& its crisis (Descartes, 1641/1984; Hume, 1739/2000; Kripke, 1980) & Representational content demands an adequate cause; clear conception entails possibility, later broken by \emph{a posteriori} necessity. & Drops theological hierarchy and rigid kind-essences; narrows adequacy to an indexed complexity ladder. \\
+    Defeasible rationalism \& bounded awareness (Fagin \& Halpern, 1988; Yablo, 1993; Chalmers, 2002; Kung, 2010) & Rebuilds modal rationalism via positive, defeasible, primary conceivability and resource-bounded awareness. & Operationalizes finite auditing via Criteria C1--C3 for non-omniscient finite reasoners. \\
+    Alternatives \& skepticism (van Inwagen, 1998; Williamson, 2007; Hale, 2013; Roca-Royes, 2017; Vaidya \& Wallner, 2021) & Grounds modality in counterfactuals, similarity, or essence; warns against remote modal claims. & Adopts skeptical restraint on substrate actualization and supplies formal epistemic friction via C1--C3. \\
+    Grounding \& simulation (Schaffer, 2009, 2012; Rosen, 2010; Audi, 2012; Fine, 2012; Litland, 2013; Bostrom, 2003; Chalmers, 2005, 2022) & Models stratified dependence (with transitivity debates) and virtual realism from the top down. & Reverses the epistemic direction via $S_{\min}$ and locally stable collective capacity transmission. \\
+    Creation-oriented ontology (Zhao, 2013, 2022) & Creator's perspective built on possibility spaces, choice, and verb ontology. & Echoes the possibility-space/choice split via the capacity/permissibility matrix. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\vspace{6pt}
+\noindent{\small\textbf{\color{titleblue}Data and Code Availability.} No empirical datasets, experimental protocols, or software code were generated or analyzed in this conceptual and philosophical study.}
+
+\noindent{\small\textbf{\color{titleblue}Funding and Competing Interests.} This research received no external funding. The author declares no competing financial or non-financial interests.}
+
+\noindent{\small\textbf{\color{titleblue}Generative AI Disclosure.} In accordance with standard scholarly transparency guidelines, the author (Ling Xu) conceived the core philosophical problem, thesis, grounding hierarchy, and two-axis matrix. Generative AI tools (including Gemini) were used during revision to assist with bibliographic verification, structural streamlining, English translation, and stylistic editing. No AI tool is listed as an author. The author has reviewed and verified all arguments, definitions, and references and bears full responsibility for the final content.}
+
+\section*{References}
+
+\begin{referenceslist}
+Audi, P. (2012). Grounding: Toward a theory of the in-virtue-of relation. \emph{The Journal of Philosophy}, 109(12), 685--711. \url{https://doi.org/10.5840/jphil20121091232}
+
+Bostrom, N. (2003). Are you living in a computer simulation? \emph{The Philosophical Quarterly}, 53(211), 243--255. \url{https://doi.org/10.1111/1467-9213.00309}
+
+Chalmers, D. J. (2002). Does conceivability entail possibility? In T. S. Gendler \& J. Hawthorne (Eds.), \emph{Conceivability and possibility} (pp.~145--200). Oxford University Press. \url{https://doi.org/10.1093/oso/9780198250890.003.0004}
+
+Chalmers, D. J. (2005). The Matrix as metaphysics. In C. Grau (Ed.), \emph{Philosophers explore The Matrix} (pp.~132--176). Oxford University Press.
+
+Chalmers, D. J. (2022). \emph{Reality+: Virtual worlds and the problems of philosophy}. W. W. Norton \& Company.
+
+Descartes, R. (1641/1984). Meditations on first philosophy. In J. Cottingham, R. Stoothoff, \& D. Murdoch (Trans.), \emph{The philosophical writings of Descartes} (Vol.~2, pp.~1--62). Cambridge University Press.
+
+Fagin, R., \& Halpern, J. Y. (1988). Belief, awareness, and limited reasoning. \emph{Artificial Intelligence}, 34(1), 39--76. \url{https://doi.org/10.1016/0004-3702(88)90004-5}
+
+Fine, K. (2012). Guide to ground. In F. Correia \& B. Schnieder (Eds.), \emph{Metaphysical grounding: Understanding the structure of reality} (pp.~37--80). Cambridge University Press. \url{https://doi.org/10.1017/CBO9781139149136.002}
+
+Frege, G. (1893/1903). \emph{Grundgesetze der Arithmetik} (Vols.~1--2). Hermann Pohle. (English trans.\ P. A. Ebert \& M. Rossberg, \emph{Basic laws of arithmetic}, Oxford University Press, 2013.)
+
+G\"odel, K. (1931). \"Uber formal unentscheidbare S\"atze der Principia Mathematica und verwandter Systeme I. \emph{Monatshefte f\"ur Mathematik und Physik}, 38, 173--198. \url{https://doi.org/10.1007/BF01700692}
+
+Hale, B. (2013). \emph{Necessary beings: An essay on ontology, modality, and the relations between them}. Oxford University Press.
+
+Harnad, S. (1990). The symbol grounding problem. \emph{Physica D: Nonlinear Phenomena}, 42(1--3), 335--346. \url{https://doi.org/10.1016/0167-2789(90)90087-6}
+
+Hume, D. (1739/2000). \emph{A treatise of human nature} (D. F. Norton \& M. J. Norton, Eds.). Oxford University Press.
+
+Kripke, S. A. (1980). \emph{Naming and necessity}. Harvard University Press.
+
+Kung, P. (2010). Imagining as a guide to possibility. \emph{Philosophy and Phenomenological Research}, 81(3), 620--663. \url{https://doi.org/10.1111/j.1933-1592.2010.00377.x}
+
+Litland, J. E. (2013). On some counterexamples to the transitivity of grounding. \emph{Essays in Philosophy}, 14(1), 19--32. \url{https://doi.org/10.7710/1526-0569.1453}
+
+Noether, E. (1918). Invariante Variationsprobleme. \emph{Nachrichten von der Gesellschaft der Wissenschaften zu G\"ottingen, Mathematisch-Physikalische Klasse}, 235--257.
+
+Roca-Royes, S. (2017). Similarity and possibility: An epistemology of \emph{de re} possibility for concrete entities. In B. Fischer \& F. Leon (Eds.), \emph{Modal epistemology after rationalism} (Synthese Library, Vol.~378, pp.~221--245). Springer. \url{https://doi.org/10.1007/978-3-319-44309-6_12}
+
+Rosen, G. (2010). Metaphysical dependence: Grounding and reduction. In B. Hale \& A. Hoffmann (Eds.), \emph{Modality: Metaphysics, logic, and epistemology} (pp.~109--136). Oxford University Press. \url{https://doi.org/10.1093/acprof:oso/9780199565818.003.0007}
+
+Schaffer, J. (2009). On what grounds what. In D. Chalmers, D. Manley, \& R. Wasserman (Eds.), \emph{Metametaphysics: New essays on the foundations of ontology} (pp.~347--383). Oxford University Press. \url{https://doi.org/10.1093/oso/9780199546046.003.0012}
+
+Schaffer, J. (2012). Grounding, transitivity, and contrastivity. In F. Correia \& B. Schnieder (Eds.), \emph{Metaphysical grounding: Understanding the structure of reality} (pp.~122--138). Cambridge University Press. \url{https://doi.org/10.1017/CBO9781139149136.005}
+
+Searle, J. R. (1980). Minds, brains, and programs. \emph{Behavioral and Brain Sciences}, 3(3), 417--424. \url{https://doi.org/10.1017/S0140525X00005756}
+
+Turing, A. M. (1936/1937). On computable numbers, with an application to the Entscheidungsproblem. \emph{Proceedings of the London Mathematical Society}, s2-42(1), 230--265. \url{https://doi.org/10.1112/plms/s2-42.1.230}
+
+Turing, A. M. (1939). Systems of logic based on ordinals. \emph{Proceedings of the London Mathematical Society}, s2-45(1), 161--228. \url{https://doi.org/10.1112/plms/s2-45.1.161}
+
+Vaidya, A. J., \& Wallner, M. (2021). The epistemology of modality and the problem of modal epistemic friction. \emph{Synthese}, 198(Suppl~8), S1909--S1935. \url{https://doi.org/10.1007/s11229-018-1860-2}
+
+van Inwagen, P. (1998). Modal epistemology. \emph{Philosophical Studies}, 92(1/2), 67--84. \url{https://doi.org/10.1023/A:1017159501073}
+
+Wald, R. M. (1984). \emph{General relativity}. University of Chicago Press.
+
+Williamson, T. (2007). \emph{The philosophy of philosophy}. Blackwell Publishing.
+
+Yablo, S. (1993). Is conceivability a guide to possibility? \emph{Philosophy and Phenomenological Research}, 53(1), 1--42. \url{https://doi.org/10.2307/2108052}
+
+Zhao, T. (2013). \emph{Diyi zhexue de zhidian} [The fulcrum of first philosophy: From \emph{cogito} to \emph{facio}]. SDX Joint Publishing Company.
+
+Zhao, T. (2022). Dongci cunzailun yu chuangzaozhe shiyu [Verb ontology and the creator's perspective]. \emph{Zhongguo Shehui Kexue} [Social Sciences in China], (8), 24--45.
+\end{referenceslist}
+
+\end{document}
